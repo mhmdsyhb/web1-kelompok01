@@ -72,4 +72,5 @@ if ($('#atur')) $('#atur').addEventListener('submit', (e) => {
   if (!n) return;
   try { localStorage.setItem('admin', n); } catch { /* penyimpanan diblokir */ }
   $('#akun').textContent = n;
+  toast('Pengaturan disimpan.');
 });
