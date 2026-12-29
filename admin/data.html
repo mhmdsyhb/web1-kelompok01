@@ -32,10 +32,16 @@
 <div class="row g-2 mb-2">
 <div class="col-md"><input class="form-control" type="search" id="cari" aria-label="Cari nama" placeholder="Cari nama"></div>
 <div class="col-md-3"><select class="form-select" id="filter" aria-label="Filter status"><option value="">Semua status</option><option>Aktif</option><option>Menunggu</option><option>Alumni</option></select></div>
+<div class="col-md-auto"><button type="button" class="btn btn-primary w-100" id="buka" data-bs-toggle="modal" data-bs-target="#tambah">Tambah</button></div>
 </div>
 <p id="jumlah" aria-live="polite"></p>
 <div class="table-responsive"><table class="table table-striped align-middle"><caption>Daftar anggota (data fiktif)</caption>
 <thead><tr><th scope="col">Nama</th><th scope="col">Divisi</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead><tbody id="baris"></tbody></table></div>
+<div class="modal fade" id="tambah" tabindex="-1" aria-labelledby="j-tambah" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header"><h2 class="modal-title h5" id="j-tambah">Tambah anggota</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+<div class="modal-body"><div class="alert alert-danger d-none" role="alert" id="galat"></div><form id="form-tambah" novalidate><label class="form-label" for="nama">Nama</label><input class="form-control mb-2" id="nama" required><label class="form-label" for="divisi">Divisi</label><select class="form-select" id="divisi"><option>Pendidikan</option><option>Humas</option><option>Minat Bakat</option></select></form></div>
+<div class="modal-footer"><button class="btn btn-primary" type="submit" form="form-tambah">Simpan</button></div></div></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="toast" role="status"><div class="toast-body" id="pesan"></div></div></div>
 </main></div></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <script src="js/data.js"></script>

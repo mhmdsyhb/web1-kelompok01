@@ -49,6 +49,19 @@ if ($('#baris')) {
   $('#cari').addEventListener('input', tampil);
   $('#filter').addEventListener('change', tampil);
   tampil();
+  $('#form-tambah').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const baru = { id: Date.now(), nama: $('#nama').value.trim(), divisi: $('#divisi').value, status: 'Menunggu' };
+    let galat = baru.nama ? '' : 'Nama wajib diisi.';
+    $('#galat').textContent = galat;
+    $('#galat').classList.toggle('d-none', !galat);
+    if (galat) return;
+    anggota.push(baru);
+    e.target.reset();
+    tampil();
+    bootstrap.Modal.getInstance($('#tambah')).hide();
+    toast('Anggota ditambahkan.');
+  });
 }
 // Nama admin (Noval)
 const simpanan = () => { try { return localStorage.getItem('admin'); } catch { return null; } };
