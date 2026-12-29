@@ -12,3 +12,11 @@ if (daftar) daftar.addEventListener('submit', (e) => {
   document.querySelector('#hasil').textContent = salah ? '' : 'Pendaftaran tercatat (demo).';
   if (salah) salah.focus(); else daftar.reset();
 });
+// Filter galeri (Noval)
+const tombolFilter = document.querySelectorAll('[data-filter]');
+tombolFilter.forEach((t) => t.addEventListener('click', () => {
+  tombolFilter.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+  document.querySelectorAll('[data-jenis]').forEach((k) => {
+    k.hidden = t.dataset.filter !== 'semua' && k.dataset.jenis !== t.dataset.filter;
+  });
+}));
