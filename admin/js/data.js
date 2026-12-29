@@ -4,6 +4,14 @@ let anggota = nama.map((n, i) => ({ id: i + 1, nama: `${n} Contoh`, divisi: ['Pe
 const $ = (s) => document.querySelector(s);
 const buat = (tag, teks, kelas = '') => Object.assign(document.createElement(tag), { textContent: teks, className: kelas });
 const toast = (teks) => { $('#pesan').textContent = teks; bootstrap.Toast.getOrCreateInstance($('#toast')).show(); };
+// Ringkasan (Syihab)
+if ($('#antre')) {
+  const hitung = (s) => anggota.filter((a) => a.status === s).length;
+  $('#s-total').textContent = anggota.length;
+  $('#s-aktif').textContent = hitung('Aktif');
+  $('#s-tunggu').textContent = hitung('Menunggu');
+  anggota.filter((a) => a.status === 'Menunggu').forEach((a) => $('#antre').append(buat('li', `${a.nama}, ${a.divisi}`, 'list-group-item')));
+}
 // Laporan (Salwa)
 if ($('#rekap')) {
   const rekap = () => {
