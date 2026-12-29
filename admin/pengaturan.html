@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan - Admin HIMA Lentera Kode</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="css/admin.css" rel="stylesheet">
+</head>
+<body>
+<header><nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark" aria-label="Atas"><div class="container-fluid">
+<button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#samping" aria-controls="samping">Menu</button>
+<span class="navbar-brand fw-bold">HIMA Lentera Kode</span>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#atas" aria-controls="atas" aria-expanded="false" aria-label="Buka menu akun"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse justify-content-end" id="atas"><ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link" href="../index.html">Lihat website</a></li>
+<li class="nav-item"><a class="nav-link" href="data.html">Notifikasi <span class="badge text-bg-warning">2</span></a></li>
+<li class="nav-item dropdown"><button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="akun">Akun</button>
+<ul class="dropdown-menu dropdown-menu-end" data-bs-theme="light"><li><a class="dropdown-item" href="../index.html">Keluar</a></li></ul></li>
+</ul></div></div></nav></header>
+<div class="container-fluid"><div class="row">
+<aside class="col-lg-2 p-0"><div class="offcanvas-lg offcanvas-start" tabindex="-1" id="samping" aria-label="Navigasi admin">
+<div class="offcanvas-header justify-content-end"><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#samping" aria-label="Tutup"></button></div>
+<div class="offcanvas-body p-3"><nav class="nav nav-pills flex-column w-100">
+<a class="nav-link" href="index.html">Ringkasan</a>
+<a class="nav-link" href="data.html">Anggota</a>
+<a class="nav-link" href="laporan.html">Laporan</a>
+<a class="nav-link active" aria-current="page" href="pengaturan.html">Pengaturan</a>
+</nav></div></div></aside>
+<main class="col-lg-10 py-3">
+<h1 class="h3">Pengaturan</h1>
+<form id="atur" class="col-md-5"><label class="form-label" for="admin">Nama admin</label><input class="form-control mb-2" id="admin" maxlength="30" required><button class="btn btn-primary">Simpan</button></form>
+</main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/data.js"></script>
+</body>
+</html>
