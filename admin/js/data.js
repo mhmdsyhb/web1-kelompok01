@@ -40,3 +40,13 @@ if ($('#baris')) {
   $('#filter').addEventListener('change', tampil);
   tampil();
 }
+// Nama admin (Noval)
+const simpanan = () => { try { return localStorage.getItem('admin'); } catch { return null; } };
+if (simpanan()) $('#akun').textContent = simpanan();
+if ($('#atur')) $('#atur').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = $('#admin').value.trim();
+  if (!n) return;
+  try { localStorage.setItem('admin', n); } catch { /* penyimpanan diblokir */ }
+  $('#akun').textContent = n;
+});
