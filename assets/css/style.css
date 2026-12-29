@@ -23,3 +23,11 @@ th, td { border-bottom: 1px solid #cbd5c0; padding: 8px; text-align: left; }
 .kisi article[hidden] { display: none; }
 .filter button { padding: 8px 14px; }
 .filter [aria-pressed="true"] { background: var(--utama); color: white; }
+@media (max-width: 900px) { .kisi { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .kisi { grid-template-columns: 1fr; }
+  #menu-tombol { display: block; }
+  header nav { width: 100%; }
+  header ul { display: none; flex-direction: column; }
+  header ul.buka { display: flex; }
+}
