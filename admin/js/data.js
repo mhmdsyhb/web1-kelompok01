@@ -19,6 +19,7 @@ if ($('#rekap')) {
       const isi = anggota.filter((a) => a.divisi === d);
       return { d, jumlah: isi.length, aktif: isi.filter((a) => a.status === 'Aktif').length };
     });
+    hasil.sort((x, y) => ($('#urut').value === 'jumlah' ? y.jumlah - x.jumlah : x.d.localeCompare(y.d)));
     $('#rekap').replaceChildren(...hasil.map((h) => {
       const tr = document.createElement('tr');
       tr.append(buat('td', h.d), buat('td', h.jumlah), buat('td', h.aktif));
@@ -26,6 +27,7 @@ if ($('#rekap')) {
     }));
   };
   rekap();
+  $('#urut').addEventListener('change', rekap);
 }
 // Data anggota (Aura)
 if ($('#baris')) {
