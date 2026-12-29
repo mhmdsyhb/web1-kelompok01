@@ -1,0 +1,4 @@
+/* Identitas warna kelompok */
+:root { --bs-primary: #14532d; --bs-primary-rgb: 20, 83, 45; --bs-body-bg: #f7faf5; }
+.btn-primary { --bs-btn-bg: #14532d; --bs-btn-border-color: #14532d; --bs-btn-hover-bg: #0f3d21; --bs-btn-active-bg: #0f3d21; }
+.nav-pills { --bs-nav-pills-link-active-bg: #14532d; }
