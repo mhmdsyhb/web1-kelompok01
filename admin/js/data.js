@@ -43,6 +43,10 @@ if ($('#baris')) {
       const s = document.createElement('td');
       s.append(buat('span', a.status, `badge text-bg-${warna[a.status]}`));
       const aksi = document.createElement('td');
+      const hapus = buat('button', 'Hapus', 'btn btn-sm btn-outline-danger');
+      hapus.type = 'button';
+      Object.assign(hapus.dataset, { bsToggle: 'modal', bsTarget: '#hapus', id: a.id });
+      aksi.append(hapus);
       tr.append(buat('td', a.nama), buat('td', a.divisi), s, aksi);
       return tr;
     }));
@@ -65,6 +69,18 @@ if ($('#baris')) {
     bootstrap.Modal.getInstance($('#tambah')).hide();
     toast('Anggota ditambahkan.');
   });
+  let idHapus = null;
+  $('#hapus').addEventListener('show.bs.modal', (e) => {
+    idHapus = Number(e.relatedTarget.dataset.id);
+    $('#teks-hapus').textContent = `Hapus ${anggota.find((a) => a.id === idHapus).nama}?`;
+  });
+  $('#ya').addEventListener('click', () => {
+    anggota = anggota.filter((a) => a.id !== idHapus);
+    tampil();
+    bootstrap.Modal.getInstance($('#hapus')).hide();
+    toast('Anggota dihapus.');
+  });
+  $('#hapus').addEventListener('hidden.bs.modal', () => $('#buka').focus());
 }
 // Nama admin (Noval)
 const simpanan = () => { try { return localStorage.getItem('admin'); } catch { return null; } };
