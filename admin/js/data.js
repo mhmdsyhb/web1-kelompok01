@@ -28,6 +28,8 @@ if ($('#rekap')) {
   };
   rekap();
   $('#urut').addEventListener('change', rekap);
+  $('#t-semua').textContent = anggota.length;
+  $('#t-aktif').textContent = anggota.filter((a) => a.status === 'Aktif').length;
 }
 // Data anggota (Aura)
 if ($('#baris')) {
