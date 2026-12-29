@@ -12,3 +12,9 @@ footer { padding: 16px; text-align: center; }
 img, video { max-width: 100%; height: auto; }
 figure { margin: 0 0 16px; }
 .tombol { display: inline-block; background: var(--aksen); color: var(--teks); border: 0; border-radius: 8px; padding: 10px 18px; font: inherit; font-weight: 700; text-decoration: none; }
+form { display: grid; gap: 6px; max-width: 480px; }
+input { padding: 10px; font: inherit; border: 1px solid #789; border-radius: 8px; }
+.galat { color: #b91c1c; }
+.gulir { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #cbd5c0; padding: 8px; text-align: left; }
