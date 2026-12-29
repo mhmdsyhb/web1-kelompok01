@@ -4,3 +4,18 @@ let anggota = nama.map((n, i) => ({ id: i + 1, nama: `${n} Contoh`, divisi: ['Pe
 const $ = (s) => document.querySelector(s);
 const buat = (tag, teks, kelas = '') => Object.assign(document.createElement(tag), { textContent: teks, className: kelas });
 const toast = (teks) => { $('#pesan').textContent = teks; bootstrap.Toast.getOrCreateInstance($('#toast')).show(); };
+// Laporan (Salwa)
+if ($('#rekap')) {
+  const rekap = () => {
+    const hasil = [...new Set(anggota.map((a) => a.divisi))].map((d) => {
+      const isi = anggota.filter((a) => a.divisi === d);
+      return { d, jumlah: isi.length, aktif: isi.filter((a) => a.status === 'Aktif').length };
+    });
+    $('#rekap').replaceChildren(...hasil.map((h) => {
+      const tr = document.createElement('tr');
+      tr.append(buat('td', h.d), buat('td', h.jumlah), buat('td', h.aktif));
+      return tr;
+    }));
+  };
+  rekap();
+}
