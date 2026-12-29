@@ -55,6 +55,7 @@ if ($('#baris')) {
     e.preventDefault();
     const baru = { id: Date.now(), nama: $('#nama').value.trim(), divisi: $('#divisi').value, status: 'Menunggu' };
     let galat = baru.nama ? '' : 'Nama wajib diisi.';
+    if (anggota.some((a) => a.nama.toLowerCase() === baru.nama.toLowerCase())) galat = 'Data ganda: nama sudah terdaftar.';
     $('#galat').textContent = galat;
     $('#galat').classList.toggle('d-none', !galat);
     if (galat) return;
