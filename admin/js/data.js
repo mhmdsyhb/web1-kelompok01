@@ -19,3 +19,24 @@ if ($('#rekap')) {
   };
   rekap();
 }
+// Data anggota (Aura)
+if ($('#baris')) {
+  const warna = { Aktif: 'success', Menunggu: 'warning', Alumni: 'secondary' };
+  const tampil = () => {
+    const kata = $('#cari').value.trim().toLowerCase();
+    const status = $('#filter').value;
+    const hasil = anggota.filter((a) => a.nama.toLowerCase().includes(kata) && (!status || a.status === status));
+    $('#baris').replaceChildren(...hasil.map((a) => {
+      const tr = document.createElement('tr');
+      const s = document.createElement('td');
+      s.append(buat('span', a.status, `badge text-bg-${warna[a.status]}`));
+      const aksi = document.createElement('td');
+      tr.append(buat('td', a.nama), buat('td', a.divisi), s, aksi);
+      return tr;
+    }));
+    $('#jumlah').textContent = `${hasil.length} hasil`;
+  };
+  $('#cari').addEventListener('input', tampil);
+  $('#filter').addEventListener('change', tampil);
+  tampil();
+}
