@@ -18,3 +18,8 @@ input { padding: 10px; font: inherit; border: 1px solid #789; border-radius: 8px
 .gulir { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { border-bottom: 1px solid #cbd5c0; padding: 8px; text-align: left; }
+.kisi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.kisi article { background: white; border-radius: 12px; padding: 12px; box-shadow: 0 2px 8px #0002; }
+.kisi article[hidden] { display: none; }
+.filter button { padding: 8px 14px; }
+.filter [aria-pressed="true"] { background: var(--utama); color: white; }
