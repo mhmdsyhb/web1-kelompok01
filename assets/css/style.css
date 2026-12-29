@@ -31,3 +31,5 @@ th, td { border-bottom: 1px solid #cbd5c0; padding: 8px; text-align: left; }
   header ul { display: none; flex-direction: column; }
   header ul.buka { display: flex; }
 }
+.kisi article:hover { transform: translateY(-4px); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--aksen); outline-offset: 2px; }
