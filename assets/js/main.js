@@ -20,3 +20,9 @@ tombolFilter.forEach((t) => t.addEventListener('click', () => {
     k.hidden = t.dataset.filter !== 'semua' && k.dataset.jenis !== t.dataset.filter;
   });
 }));
+// Menu ponsel (Syihab)
+const tombolMenu = document.querySelector('#menu-tombol');
+tombolMenu.addEventListener('click', () => {
+  const buka = document.querySelector('#menu').classList.toggle('buka');
+  tombolMenu.setAttribute('aria-expanded', String(buka));
+});
