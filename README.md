@@ -7,3 +7,11 @@ Website dan dashboard himpunan mahasiswa (fiktif), tugas Pemrograman Web 1.
 | C | Aura Azahra | 2510010148 | Kontak | Data anggota | Validasi, cari, modal |
 | D | Muhammad Haris Noval | 2510010367 | Galeri | Pengaturan | Filter galeri, nama admin |
 A: Ketua dan Integrator. B: Website Statis. C: Dashboard Data. D: Penguji dan Dokumentasi.
+GitHub Pages: https://<akun>.github.io/web1-kelompok01/
+Video: (isi tautan)
+## Peta halaman
+Website: index, tentang, galeri, kontak. Footer menuju admin. Admin: index, data, laporan, pengaturan, dengan tautan kembali ke website.
+## Cara menjalankan
+`python -m http.server` lalu buka http://localhost:8000
+## Sumber aset
+Gambar dan video ilustrasi dibuat sendiri dengan skrip. Bootstrap 5.3.3 dari jsDelivr. Disusun dengan bantuan AI (Claude).
